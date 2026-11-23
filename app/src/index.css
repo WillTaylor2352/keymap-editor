@@ -1,5 +1,92 @@
+/*
+ * Theme tokens. Components use these variables instead of literal colors.
+ * <body data-theme="light|dark|system"> is set by src/theme.js; "system"
+ * follows the operating system's light/dark setting.
+ */
+:root {
+  --selection: rgb(60, 179, 113);
+  --hover-selection: rgba(60, 179, 113, 0.85);
+  --error-highlight: rgb(179, 60, 60);
+  --delete: rgb(179, 60, 72);
+  --dark-red: #910e0e;
+  --dark-blue: #6d99c6;
+}
+
+body,
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: rgb(250, 250, 250);
+  --fg: black;
+  --fg-muted: #555;
+  --dialog-bg: rgb(245, 245, 245);
+  --overlay-bg: rgba(104, 123, 162, 0.39);
+  --shadow: rgba(0, 0, 0, 0.4);
+  --key-bg: rgb(233, 233, 237);
+  --key-color: rgb(50, 50, 50);
+  --minimap-key: rgb(178, 178, 190);
+  --pill-bg: rgba(201, 201, 201, 0.85);
+  --pill-color: dimgray;
+  --input-bg: white;
+  --input-fg: black;
+  --panel-bg: #efefef;
+  --code-bg: rgba(0, 0, 0, 0.1);
+  --disabled-bg: #ccc;
+  --link: royalblue;
+  --link-hover: #6d99c6;
+}
+
+body[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: hsl(211, 20%, 12%);
+  --fg: rgb(230, 230, 230);
+  --fg-muted: hsl(0, 0%, 70%);
+  --dialog-bg: hsl(210, 12%, 16%);
+  --overlay-bg: rgba(0, 0, 0, 0.55);
+  --shadow: rgba(0, 0, 0, 0.7);
+  --key-bg: hsl(208, 23%, 18%);
+  --key-color: hsl(0, 0%, 78%);
+  --minimap-key: hsl(208, 16%, 44%);
+  --pill-bg: hsl(208, 23%, 22%);
+  --pill-color: hsl(0, 0%, 70%);
+  --input-bg: hsl(210, 15%, 22%);
+  --input-fg: rgb(230, 230, 230);
+  --panel-bg: hsl(210, 15%, 18%);
+  --code-bg: rgba(255, 255, 255, 0.1);
+  --disabled-bg: hsl(210, 10%, 30%);
+  --link: #6d99c6;
+  --link-hover: #9dbde0;
+}
+
+@media (prefers-color-scheme: dark) {
+  body[data-theme="system"] {
+    color-scheme: dark;
+    --bg: hsl(211, 20%, 12%);
+    --fg: rgb(230, 230, 230);
+    --fg-muted: hsl(0, 0%, 70%);
+    --dialog-bg: hsl(210, 12%, 16%);
+    --overlay-bg: rgba(0, 0, 0, 0.55);
+    --shadow: rgba(0, 0, 0, 0.7);
+    --key-bg: hsl(208, 23%, 18%);
+    --key-color: hsl(0, 0%, 78%);
+    --minimap-key: hsl(208, 16%, 44%);
+    --pill-bg: hsl(208, 23%, 22%);
+    --pill-color: hsl(0, 0%, 70%);
+    --input-bg: hsl(210, 15%, 22%);
+    --input-fg: rgb(230, 230, 230);
+    --panel-bg: hsl(210, 15%, 18%);
+    --code-bg: rgba(255, 255, 255, 0.1);
+    --disabled-bg: hsl(210, 10%, 30%);
+    --link: #6d99c6;
+    --link-hover: #9dbde0;
+  }
+}
+
 body {
   margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -7,7 +94,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: Quicksand, avenir, sans-serif;
+}
+
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+  background-color: var(--code-bg);
+  border-radius: 2px;
+  padding: .15em .3em .05em;
 }

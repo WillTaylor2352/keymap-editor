@@ -1,84 +1,132 @@
+/* Layer list on the left, keyboard filling the rest */
+.workspace {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 16px 24px 72px;
+}
+
+.stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  padding: 8px 24px;
+}
+
+/* Layer list */
 .layer-selector {
-  position: absolute;
-  z-index: 2;
+  flex: 0 0 220px;
+}
+
+.layer-selector p {
+  margin: 4px 0 10px;
+  font-family: Quicksand, avenir, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
 }
 
 .layer-selector ul {
-  display: inline-block;
-	list-style-type: none;
-	margin: 0;
-	padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
 }
+
 .layer-selector li {
-	cursor: pointer;
-	background-color: rgba(201, 201, 201, 0.85);
-	color: darkgray;
-	border-radius: 15px;
-  height: 30px;
-	padding: 0px;
-	margin: 4px 2px;
-
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 12px 0 5px;
+  border-radius: 19px;
+  background-color: var(--pill-bg);
+  color: var(--pill-color);
+  font-size: 16px;
+  cursor: pointer;
 }
+
 .layer-selector li:hover {
-  background-color: rgba(60, 179, 113, 0.85);
+  background-color: var(--hover-selection);
   color: white;
 }
+
 .layer-selector li.active {
-	background-color: rgb(60, 179, 113);
-	color: white;
-}
-
-.layer-selector li * {
-  display: inline-block;
-}
-.layer-selector li .index {
-  overflow: auto;
-  width: 30px;
-  height: 30px;
-  line-height: 30px;
-  text-align: center;
-}
-.layer-selector li .name {
-  overflow: hidden;
-  width: 0;
-  height: 30px;
-  line-height: 30px;
-  padding: 0;
-  font-variant: small-caps;
-}
-
-.layer-selector:hover li .name,
-.layer-selector[data-renaming="true"] li .name {
-  transition: .15s ease-in;
-  width: 120px;
-  padding: 0 0 0 10px;
-}
-
-.layer-selector button {
-  width: 30px;
-  height: 30px;
-  line-height: 30px;
-  padding: 0;
-  text-align: center;
-  border-radius: 15px;
-}
-
-.layer-selector input.name {
-  vertical-align: top;
-  width: 100px;
-  border: none;
-  outline: none;
-  background: transparent;
+  background-color: var(--selection);
   color: white;
 }
 
-.layer-selector .delete {
-  float: right;
-  height: 30px;
-  line-height: 30px;
-  width: 30px;
+.layer-selector .index {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: bold;
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.layer-selector .name {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant: small-caps;
 }
 
 .layer-selector li.active .name {
   cursor: text;
+}
+
+.layer-selector input.name {
+  border: none;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant: normal;
+}
+
+.layer-selector .delete {
+  margin-left: auto;
+  padding-left: 8px;
+  opacity: 0;
+}
+
+.layer-selector li:hover .delete {
+  opacity: 0.8;
+}
+
+.layer-selector .delete:hover {
+  opacity: 1;
+}
+
+/* Narrow screens: layers become a wrapping row above the keyboard */
+@media (max-width: 900px) {
+  .workspace {
+    flex-direction: column;
+    padding: 12px 16px 72px;
+  }
+  .layer-selector {
+    flex: none;
+    width: 100%;
+  }
+  .layer-selector ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .stage {
+    width: 100%;
+    padding: 8px 0;
+  }
 }

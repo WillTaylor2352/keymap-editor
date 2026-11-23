@@ -34,9 +34,34 @@ function encodeKeyBinding(parsed) {
 }
 
 function encodeKeymap(parsedKeymap) {
-  return Object.assign({}, parsedKeymap, {
+  const encoded = Object.assign({}, parsedKeymap, {
     layers: parsedKeymap.layers.map(layer => layer.map(encodeKeyBinding))
   })
+
+  // Combo bindings travel parsed like layer bindings; unreadable combos and
+  // ones already encoded as text are passed through.
+  if (Array.isArray(parsedKeymap.combos)) {
+    encoded.combos = parsedKeymap.combos.map(combo => (
+      combo.unresolved || typeof combo.binding !== 'object' || combo.binding === null
+        ? combo
+        : Object.assign({}, combo, { binding: encodeKeyBinding(combo.binding) })
+    ))
+  }
+
+  // Macro steps likewise; each step is one parsed binding.
+  if (Array.isArray(parsedKeymap.macros)) {
+    encoded.macros = parsedKeymap.macros.map(macro => (
+      macro.unresolved || !Array.isArray(macro.bindings)
+        ? macro
+        : Object.assign({}, macro, {
+          bindings: macro.bindings.map(step => (
+            typeof step === 'object' && step !== null ? encodeKeyBinding(step) : step
+          ))
+        })
+    ))
+  }
+
+  return encoded
 }
 
 function getBehavioursUsed(keymap) {
@@ -179,6 +204,8 @@ function validateKeymapJson(keymap) {
 
 module.exports = {
   KeymapValidationError,
+  encodeKeyBinding,
+  parseKeyBinding,
   encodeKeymap,
   parseKeymap,
   generateKeymap,

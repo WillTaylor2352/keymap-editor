@@ -3,44 +3,60 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	box-sizing: border-box;
 
-	color: #999;
-	background-color: whitesmoke;
-	font-size: 110%;
-	border-radius: 5px;
+	color: var(--key-color);
+	background-color: var(--key-bg);
+	font-size: 120%;
+	border-radius: 6px;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms, color 120ms;
 }
-.key:hover {
+
+/* The whole key is the click target, so the whole key highlights */
+.key:hover,
+.key:focus-visible {
 	background-color: var(--hover-selection);
-	transition: 200ms;
+	color: white;
 	z-index: 1;
 }
-.key:hover .code, .key:hover .behaviour-binding {
-	color: white;
+.key:focus-visible {
+	outline: 2px solid var(--fg);
+	outline-offset: 2px;
 }
+.key:hover .behaviour-binding,
+.key:focus-visible .behaviour-binding {
+	color: white;
+	opacity: 0.9;
+}
+
 .key > .code {
 	padding: 5px;
 }
 
-.key[data-simple="true"] { font-size: 140%; }
-.key[data-long="true"] { font-size: 60%; }
+.key[data-simple="true"] { font-size: 150%; }
+.key[data-long="true"] { font-size: 70%; }
 
-.params:not([data-is-root="true"])::before { content: '('; opacity: 0.4; font-weight: bold; margin: 2px; }
-.params:not([data-is-root="true"])::after { content: ')'; opacity: 0.4; font-weight: bold; margin: 2px; }
+.params:not([data-is-root="true"])::before { content: '('; opacity: 0.5; font-weight: bold; margin: 2px; }
+.params:not([data-is-root="true"])::after { content: ')'; opacity: 0.5; font-weight: bold; margin: 2px; }
 .params:not([data-is-root="true"]) .param:not(:last-child)::after { content: ','; }
-
-.code { padding: 0px 4px; margin-left: -2px; margin-right: -2px; }
 
 .code {
 	cursor: pointer;
 	display: inline-block;
 	box-sizing: content-box;
 	min-width: 0.5em;
+	padding: 0px 4px;
+	margin-left: -2px;
+	margin-right: -2px;
 	text-align: center;
 	border-radius: 4px;
 }
-.code.highlight {
-	background-color: white !important;
-	color: var(--hover-selection) !important;
+
+/* A specific value inside the hovered key: clicking it edits just that part */
+.key .code:hover {
+	background-color: rgba(255, 255, 255, 0.28);
 }
 
 .code * {
@@ -49,18 +65,19 @@
 
 .behaviour-binding {
   position: absolute;
-  top: 0;
-  left: 0;
-  font-size: 10px;
-  font-variant: smallcaps;
-  padding: 2px;
-  opacity: 0.5;
+  top: 2px;
+  left: 3px;
+  max-width: calc(100% - 6px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  padding: 1px 3px;
+  border-radius: 4px;
+  opacity: 0.65;
 }
 
 .behaviour-binding:hover {
-  cursor: pointer;
-  color: var(--hover-selection) !important;
-  background-color: white;
-  border-radius: 5px 0;
+  background-color: rgba(255, 255, 255, 0.28);
   opacity: 1;
 }

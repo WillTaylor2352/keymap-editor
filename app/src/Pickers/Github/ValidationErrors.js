@@ -15,7 +15,7 @@ const listStyle = {
   padding: '10px',
   fontFamily: 'monospace',
   fontSize: '80%',
-  backgroundColor: '#efefef'
+  backgroundColor: 'var(--panel-bg)'
 }
 
 const listItemStyle = { margin: '10px' }

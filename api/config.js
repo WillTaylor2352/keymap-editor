@@ -12,6 +12,12 @@ const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET
 const GITHUB_OAUTH_CALLBACK_URL = process.env.GITHUB_OAUTH_CALLBACK_URL
 const APP_BASE_URL = process.env.APP_BASE_URL
 
+// Local mode: where the zmk-config checkout lives and which keyboard/layout to
+// edit. All optional; see local-source.js for the defaults.
+const ZMK_CONFIG_PATH = process.env.ZMK_CONFIG_PATH
+const ZMK_KEYBOARD = process.env.ZMK_KEYBOARD
+const ZMK_LAYOUT = process.env.ZMK_LAYOUT
+
 module.exports = {
   PORT,
   ENABLE_DEV_SERVER,
@@ -22,5 +28,8 @@ module.exports = {
   GITHUB_CLIENT_ID,
   GITHUB_CLIENT_SECRET,
   GITHUB_OAUTH_CALLBACK_URL,
-  APP_BASE_URL
+  APP_BASE_URL,
+  ZMK_CONFIG_PATH,
+  ZMK_KEYBOARD,
+  ZMK_LAYOUT
 }

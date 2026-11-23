@@ -3,28 +3,35 @@ const zmk = require('../services/zmk')
 
 const router = Router()
 
-router.get('/behaviors', (req, res) => res.json(zmk.loadBehaviors()))
-router.get('/keycodes', (req, res) => res.json(zmk.loadKeycodes()))
-router.get('/layout', (req, res) => res.json(zmk.loadLayout()))
-router.get('/keymap', (req, res) => res.json(zmk.loadKeymap()))
+// Return a readable error to the app instead of Express's HTML stack trace.
+const handle = load => (req, res) => {
+  try {
+    res.json(load())
+  } catch (err) {
+    console.error(err)
+    res.status(500).send(err.message)
+  }
+}
+
+router.get('/behaviors', handle(zmk.loadBehaviors))
+router.get('/keycodes', handle(zmk.loadKeycodes))
+router.get('/layout', handle(zmk.loadLayout))
+router.get('/keymap', handle(zmk.loadKeymap))
 router.post('/keymap', (req, res) => {
-  const keymap = req.body
-  const layout = zmk.loadLayout()
-  const generatedKeymap = zmk.generateKeymap(layout, keymap)
-  const exportStdout = zmk.exportKeymap(generatedKeymap, 'flash' in req.query, err => {
-    if (err) {
-      res.status(500).send(err)
-      return
-    }
+  try {
+    zmk.saveKeymap(req.body, (err, stdout) => {
+      if (err) {
+        console.error(err)
+        return res.status(500).send(err.message)
+      }
 
-    res.send()
-  })
-
-  // exportStdout.stdout.on('data', data => {
-  //   for (let sub of subscribers) {
-  //     sub.send(data)
-  //   }
-  // })
+      console.log('zmk-config status after save:\n' + stdout)
+      res.send()
+    })
+  } catch (err) {
+    console.error(err)
+    res.status(500).send(err.message)
+  }
 })
 
 module.exports = router

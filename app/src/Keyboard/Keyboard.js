@@ -1,93 +1,22 @@
-import filter from 'lodash/filter'
-import get from 'lodash/get'
-import isEmpty from 'lodash/isEmpty'
-import keyBy from 'lodash/keyBy'
 import times from 'lodash/times'
 import PropTypes from 'prop-types'
-import { useContext, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import KeyboardLayout from './KeyboardLayout'
 import LayerSelector from './LayerSelector'
-import { getKeyBoundingBox } from '../key-units'
-import { DefinitionsContext, SearchContext } from '../providers'
+import { useFitScale, useKeymapSources, useLayoutBox } from '../hooks'
+import { SearchContext } from '../providers'
+import styles from './styles.module.css'
 
 function Keyboard(props) {
   const { layout, keymap, onUpdate } = props
   const [activeLayer, setActiveLayer] = useState(0)
-  const {keycodes, behaviours} = useContext(DefinitionsContext)
+  const { sources, getSearchTargets, isReady } = useKeymapSources(keymap)
 
-  const availableLayers = useMemo(() => isEmpty(keymap) ? [] : (
-    keymap.layers.map((_, i) => ({
-      code: i,
-      description: keymap.layer_names[i] || `Layer ${i}`
-    }))
-  ), [keymap])
-
-  const sources = useMemo(() => ({
-    kc: keycodes.indexed,
-    code: keycodes.indexed,
-    mod: keyBy(filter(keycodes, 'isModifier'), 'code'),
-    behaviours: behaviours.indexed,
-    layer: keyBy(availableLayers, 'code')
-  }), [keycodes, behaviours, availableLayers])
-
-  // TODO: this may be unnecessary
-  const isReady = useMemo(() => function() {
-    return (
-      Object.keys(keycodes.indexed).length > 0 &&
-      Object.keys(behaviours.indexed).length > 0 &&
-      get(keymap, 'layers.length', 0) > 0
-    )
-  }, [keycodes, behaviours, keymap])
-
-  const searchTargets = useMemo(() => {
-    return {
-      behaviour: behaviours,
-      layer: availableLayers,
-      mod: filter(keycodes, 'isModifier'),
-      code: keycodes
-    }
-  }, [behaviours, keycodes, availableLayers])
-
-  const getSearchTargets = useMemo(() => function (param, behaviour) {
-    // Special case for behaviour commands which can dynamically add another
-    // parameter that isn't defined at the root level of the behaviour.
-    // Currently this is just `&bt BT_SEL` and is only represented as an enum.
-    if (param.enum) {
-      return param.enum.map(v => ({ code: v }))
-    }
-
-    if (param === 'command') {
-      return get(sources, ['behaviours', behaviour, 'commands'], [])
-    }
-
-    if (!searchTargets[param]) {
-      console.log('cannot find target for', param)
-    }
-
-    return searchTargets[param]
-  }, [searchTargets, sources])
-
-  const boundingBox = useMemo(() => function () {
-    return layout.map(key => getKeyBoundingBox(
-      { x: key.x, y: key.y },
-      { u: key.u || key.w || 1, h: key.h || 1 },
-      { x: key.rx, y: key.ry, a: key.r }
-    )).reduce(({ x, y }, { max }) => ({
-      x: Math.max(x, max.x),
-      y: Math.max(y, max.y)
-    }), { x: 0, y: 0 })
-  }, [layout])
-
-  const getWrapperStyle = useMemo(() => function () {
-    const bbox = boundingBox()
-    return {
-      width: `${bbox.x}px`,
-      height: `${bbox.y}px`,
-      margin: '0 auto',
-      padding: '40px'
-    }
-  }, [boundingBox])
+  // Scale the keyboard to fill the space beside the layer list (bigger on
+  // large/high-DPI screens, smaller on narrow ones).
+  const bbox = useLayoutBox(layout)
+  const { stageRef, scale } = useFitScale(bbox)
 
   const handleCreateLayer = useMemo(() => function () {
     const layer = keymap.layers.length
@@ -137,7 +66,7 @@ function Keyboard(props) {
   }, [keymap, activeLayer, setActiveLayer, onUpdate])
 
   return (
-    <>
+    <div className={styles.workspace}>
       <LayerSelector
         layers={keymap.layer_names}
         activeLayer={activeLayer}
@@ -147,18 +76,30 @@ function Keyboard(props) {
         onDeleteLayer={handleDeleteLayer}
       />
       <SearchContext.Provider value={{ getSearchTargets, sources }}>
-        <div style={getWrapperStyle()}>
-          {isReady() && (
-            <KeyboardLayout
-              data-layer={activeLayer}
-              layout={layout}
-              bindings={keymap.layers[activeLayer]}
-              onUpdate={event => handleUpdateLayer(activeLayer, event)}
-            />
-          )}
+        <div className={styles.stage} ref={stageRef}>
+          {/* Outer box takes the scaled size so the page flows around it */}
+          <div style={{ width: `${bbox.x * scale}px`, height: `${bbox.y * scale}px` }}>
+            <div
+              style={{
+                width: `${bbox.x}px`,
+                height: `${bbox.y}px`,
+                transform: `scale(${scale})`,
+                transformOrigin: 'top left'
+              }}
+            >
+              {isReady && (
+                <KeyboardLayout
+                  data-layer={activeLayer}
+                  layout={layout}
+                  bindings={keymap.layers[activeLayer]}
+                  onUpdate={event => handleUpdateLayer(activeLayer, event)}
+                />
+              )}
+            </div>
+          </div>
         </div>
       </SearchContext.Provider>
-    </>
+    </div>
   )
 }
 

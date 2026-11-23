@@ -1,7 +1,8 @@
 import pick from 'lodash/pick'
 import PropTypes from 'prop-types'
-import { useMemo } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 
+import BindingEditor from '../BindingEditor/BindingEditor'
 import Key from './Keys/Key'
 
 const position = key => pick(key, ['x', 'y'])
@@ -16,6 +17,9 @@ const size = key => {
 
 function KeyboardLayout(props) {
   const { layout, bindings, onUpdate } = props
+  // { keyIndex, field } while the binding editor popup is open
+  const [editing, setEditing] = useState(null)
+
   const normalized = layout.map((_, i) => (
     bindings[i] || {
       value: '&none',
@@ -31,6 +35,8 @@ function KeyboardLayout(props) {
     ])
   }, [normalized, onUpdate])
 
+  const handleCancel = useCallback(() => setEditing(null), [])
+
   return (
     <div style={{ position: 'relative' }}>
       {layout.map((key, i) => (
@@ -42,9 +48,23 @@ function KeyboardLayout(props) {
           label={key.label}
           value={normalized[i].value}
           params={normalized[i].params}
-          onUpdate={bind => handleUpdateBind(i, bind)}
+          onEdit={field => setEditing({ keyIndex: i, field })}
         />
       ))}
+
+      {editing && (
+        <BindingEditor
+          layout={layout}
+          keyIndex={editing.keyIndex}
+          binding={normalized[editing.keyIndex]}
+          initialField={editing.field}
+          onApply={binding => {
+            handleUpdateBind(editing.keyIndex, binding)
+            setEditing(null)
+          }}
+          onCancel={handleCancel}
+        />
+      )}
     </div>
   )
 }
