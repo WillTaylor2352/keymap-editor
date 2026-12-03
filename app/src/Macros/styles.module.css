@@ -1,0 +1,485 @@
+/* Macro list on the left (same pattern as combos), selected macro on the right */
+.panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 16px 24px 96px;
+}
+
+.sidebar {
+  flex: 0 0 260px;
+}
+
+.sidebarHeading {
+  margin: 4px 0 10px;
+  font-family: Quicksand, avenir, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row,
+.rowSelected {
+  --row-bg: var(--dialog-bg);
+  position: relative;
+  border: 1px solid var(--minimap-key);
+  border-radius: 8px;
+  background-color: var(--row-bg);
+  color: var(--fg);
+}
+
+.row:hover,
+.row:focus-within {
+  border-color: var(--selection);
+}
+
+.rowSelected {
+  --row-bg: var(--selection);
+  border-color: var(--selection);
+  color: white;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.itemName {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+.itemDetail {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.itemError {
+  color: var(--error-highlight);
+}
+
+.rowSelected .itemError {
+  color: white;
+}
+
+.rowActions {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 2px;
+  padding-left: 10px;
+  background: linear-gradient(to right, transparent, var(--row-bg) 10px);
+  visibility: hidden;
+}
+
+.row:hover .rowActions,
+.row:focus-within .rowActions,
+.rowSelected:hover .rowActions,
+.rowSelected:focus-within .rowActions {
+  visibility: visible;
+}
+
+.rowAction {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.rowAction:hover,
+.rowAction:focus-visible {
+  opacity: 1;
+  background-color: var(--code-bg);
+}
+
+.row .rowAction:hover {
+  color: var(--selection);
+}
+
+.row .rowDelete:hover {
+  color: var(--delete);
+}
+
+.rowSelected .rowAction:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.add {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1px dashed var(--selection);
+  border-radius: 8px;
+  background: none;
+  color: var(--selection);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.add:hover {
+  background-color: var(--code-bg);
+}
+
+.empty {
+  font-style: italic;
+  color: var(--fg-muted);
+}
+
+/* Selected macro */
+.detail {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 1000px;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.field input,
+.field select,
+.field textarea,
+.stepBody select,
+.controlAdder select,
+.numberField input {
+  padding: 8px 12px;
+  border: 1px solid var(--minimap-key);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--input-fg);
+  font: inherit;
+  font-size: 16px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.stepBody select:focus,
+.numberField input:focus {
+  outline: none;
+  border-color: var(--selection);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ampersand {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-size: 18px;
+  color: var(--fg-muted);
+}
+
+.nameInput {
+  flex: 1;
+  min-width: 0;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace !important;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--fg-muted);
+}
+
+.fieldError {
+  font-size: 14px;
+  color: var(--error-highlight);
+}
+
+.usage {
+  margin: 18px 0 0;
+  color: var(--fg-muted);
+}
+
+.stepsHeading {
+  margin: 24px 0 10px;
+  font-size: 20px;
+}
+
+/* Steps */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.keyStep,
+.controlStep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--minimap-key);
+  border-radius: 8px;
+  background-color: var(--dialog-bg);
+}
+
+.controlStep {
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.stepNumber {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: var(--code-bg);
+}
+
+.stepBody {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.stepBinding {
+  padding: 6px 10px;
+  border: 1px solid var(--minimap-key);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--input-fg);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.stepBinding:hover {
+  border-color: var(--selection);
+}
+
+.stepBinding code {
+  background: none;
+  padding: 0;
+}
+
+.stepNote {
+  font-size: 14px;
+  color: var(--fg-muted);
+}
+
+.numberField {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-muted);
+}
+
+.numberField input {
+  width: 90px;
+}
+
+.stepActions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+.stepActions button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  color: var(--fg-muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.stepActions button:hover:not([disabled]) {
+  background-color: var(--code-bg);
+  color: var(--selection);
+}
+
+.stepActions button[disabled] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.stepActions .stepDelete:hover:not([disabled]) {
+  color: var(--delete);
+}
+
+/* Add buttons */
+.addRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+
+.controlAdder {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.addButton {
+  padding: 8px 14px;
+  border: 1px dashed var(--selection);
+  border-radius: 6px;
+  background: none;
+  color: var(--selection);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.addButton:hover {
+  background-color: var(--code-bg);
+}
+
+/* Typing sequence */
+.typing {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--minimap-key);
+  border-radius: 8px;
+  background-color: var(--dialog-bg);
+}
+
+.typing textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.typingActions {
+  display: flex;
+  gap: 12px;
+}
+
+.primary,
+.secondary {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.primary {
+  background-color: var(--selection);
+  color: white;
+}
+
+.primary[disabled] {
+  background-color: var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+.secondary {
+  background-color: var(--pill-bg);
+  color: var(--fg);
+}
+
+/* Problems */
+.problems {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.problems li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.error {
+  color: var(--error-highlight);
+}
+
+.warning {
+  color: #c98a1b;
+}
+
+.unresolved code {
+  display: block;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    flex-direction: column;
+    padding: 12px 16px 96px;
+  }
+  .sidebar {
+    flex: none;
+    width: 100%;
+  }
+  .detail {
+    width: 100%;
+  }
+}

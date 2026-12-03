@@ -92,7 +92,7 @@ function LayerSelector(props) {
       data-renaming={renaming}
       ref={ref}
     >
-      <p>Layers:</p>
+      <p>Layers</p>
       <ul>
         {layers.map((name, i) => (
           <li

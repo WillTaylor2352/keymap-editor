@@ -27,7 +27,9 @@ function renderTable (layout, layer, opts={}) {
     }
 
     return map
-  }, [])
+    // Layouts whose rows don't start at 0 (or skip a row) leave holes in this
+    // array, which break the width calculations below, so drop them.
+  }, []).filter(Boolean)
 
   const columns = Math.max(...table.map(row => row.length))
   const columnIndices = '.'.repeat(columns-1).split('.').map((_, i) => i)

@@ -1,0 +1,108 @@
+/* Top-right settings bar (theme toggle + settings), as on the hosted editor */
+.settingsBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.settingsBar button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 19px;
+  background: none;
+  color: var(--fg);
+  font-size: 19px;
+}
+
+.settingsBar button:hover {
+  cursor: pointer;
+  background-color: var(--code-bg);
+  color: var(--selection);
+}
+
+/* Settings dialog */
+.settings {
+  min-width: 320px;
+}
+
+.settings h2 {
+  margin-top: 0;
+}
+
+.settings fieldset {
+  border: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.settings legend {
+  font-family: Quicksand, avenir, sans-serif;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.settings label {
+  display: block;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.settings .description {
+  color: var(--fg-muted);
+  font-size: 90%;
+  margin: 4px 0 0;
+}
+
+/* Editor mode tabs: layers, conditional layers, combos, macros, behaviors */
+.editorModeTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.editorModeTabs {
+  gap: 6px;
+}
+
+.editorModeTabs button {
+  background: none;
+  border: none;
+  color: var(--fg);
+  cursor: pointer;
+  font-family: Quicksand, avenir, sans-serif;
+  font-size: 18px;
+  font-variant: small-caps;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.editorModeTabs button:hover {
+  background-color: var(--code-bg);
+}
+
+.editorModeTabs button.activeEditTab {
+  background-color: var(--selection);
+  color: white;
+  cursor: default;
+}
+
+.editorModeTabs button.notBuilt {
+  opacity: 0.6;
+}
+
+/* Placeholder for editors not built yet */
+.placeholder {
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 20px 24px;
+  border-radius: 6px;
+  background-color: var(--panel-bg);
+}
+
+.placeholder h2 {
+  margin-top: 0;
+  font-variant: small-caps;
+}

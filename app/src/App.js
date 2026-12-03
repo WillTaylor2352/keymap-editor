@@ -13,6 +13,12 @@ import Keyboard from './Keyboard/Keyboard'
 import GitHubLink from './GitHubLink'
 import Loader from './Common/Loader'
 import github from './Pickers/Github/api'
+import SettingsBar from './Menus/SettingsBar'
+import EditorTabs, { NotBuiltPanel } from './Menus/EditorTabs'
+import ConditionalLayers from './ConditionalLayers/ConditionalLayers'
+import Combos from './Combos/Combos'
+import Macros from './Macros/Macros'
+import Behaviors from './Behaviors/Behaviors'
 
 function App() {
   const [definitions, setDefinitions] = useState(null)
@@ -22,6 +28,7 @@ function App() {
   const [keymap, setKeymap] = useState(null)
   const [editingKeymap, setEditingKeymap] = useState(null)
   const [saving, setSaving] = useState(false)
+  const [activeTab, setActiveTab] = useState('layers')
 
   function handleCompile() {
     fetch(`${config.apiBaseUrl}/keymap`, {
@@ -30,6 +37,15 @@ function App() {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(editingKeymap || keymap)
+    }).then(async response => {
+      if (!response.ok) {
+        throw new Error(await response.text() || response.statusText)
+      }
+
+      setKeymap(editingKeymap || keymap)
+      setEditingKeymap(null)
+    }).catch(err => {
+      window.alert(`Saving the keymap failed:\n\n${err.message}`)
     })
   }
 
@@ -89,8 +105,18 @@ function App() {
 
   return (
     <>
+      <header className="app-header">
+        <nav className="app-tabs">
+          {layout && keymap && (
+            <EditorTabs activeTab={activeTab} onSelect={setActiveTab} />
+          )}
+        </nav>
+        <div className="app-toolbar">
+          <KeyboardPicker onSelect={handleKeyboardSelected} />
+          <SettingsBar />
+        </div>
+      </header>
       <Loader load={initialize}>
-        <KeyboardPicker onSelect={handleKeyboardSelected} />
         <div id="actions">
           {source === 'local' && (
             <button disabled={!editingKeymap} onClick={handleCompile}>
@@ -110,11 +136,46 @@ function App() {
         </div>
         <DefinitionsContext.Provider value={definitions}>
           {layout && keymap && (
-            <Keyboard
-              layout={layout}
-              keymap={editingKeymap || keymap}
-              onUpdate={handleUpdateKeymap}
-            />
+            <main className="app-main">
+              {/* Kept mounted while other tabs are shown so the selected layer is remembered */}
+              <div role="tabpanel" hidden={activeTab !== 'layers'}>
+                <Keyboard
+                  layout={layout}
+                  keymap={editingKeymap || keymap}
+                  onUpdate={handleUpdateKeymap}
+                />
+              </div>
+              {activeTab === 'conditional-layers' && (
+                <ConditionalLayers
+                  keymap={editingKeymap || keymap}
+                  onUpdate={handleUpdateKeymap}
+                />
+              )}
+              {activeTab === 'combos' && (
+                <Combos
+                  layout={layout}
+                  keymap={editingKeymap || keymap}
+                  onUpdate={handleUpdateKeymap}
+                />
+              )}
+              {activeTab === 'macros' && (
+                <Macros
+                  layout={layout}
+                  keymap={editingKeymap || keymap}
+                  onUpdate={handleUpdateKeymap}
+                />
+              )}
+              {activeTab === 'behaviors' && (
+                <Behaviors
+                  layout={layout}
+                  keymap={editingKeymap || keymap}
+                  onUpdate={handleUpdateKeymap}
+                />
+              )}
+              {!['layers', 'conditional-layers', 'combos', 'macros', 'behaviors'].includes(activeTab) && (
+                <NotBuiltPanel tab={activeTab} />
+              )}
+            </main>
           )}
         </DefinitionsContext.Provider>
       </Loader>

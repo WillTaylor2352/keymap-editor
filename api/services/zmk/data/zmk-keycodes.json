@@ -1806,7 +1806,7 @@
     "footnotes": {}
   },
   {
-    "names": ["NON_US_BACKSLASH", "NON_US_BSLH"],
+    "names": ["NON_US_BACKSLASH", "NON_US_BSLH", "NUBS"],
     "symbol": "\\",
     "description": "Non-US \\ [Backslash] and | [Pipe]",
     "context": "Keyboard",

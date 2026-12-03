@@ -1,0 +1,437 @@
+/* Combo list on the left, selected combo on the right */
+.panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 16px 24px 96px;
+}
+
+.sidebar {
+  flex: 0 0 260px;
+}
+
+.sidebarHeading {
+  margin: 4px 0 10px;
+  font-family: Quicksand, avenir, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* One row per combo: select button, with copy/delete revealed on hover */
+.row,
+.rowSelected {
+  --row-bg: var(--dialog-bg);
+  position: relative;
+  border: 1px solid var(--minimap-key);
+  border-radius: 8px;
+  background-color: var(--row-bg);
+  color: var(--fg);
+}
+
+.row:hover,
+.row:focus-within {
+  border-color: var(--selection);
+}
+
+.rowSelected {
+  --row-bg: var(--selection);
+  border-color: var(--selection);
+  color: white;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.rowActions {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 2px;
+  padding-left: 10px;
+  /* Fade the row's own background in behind the buttons so text underneath is hidden */
+  background: linear-gradient(to right, transparent, var(--row-bg) 10px);
+  visibility: hidden;
+}
+
+.row:hover .rowActions,
+.row:focus-within .rowActions,
+.rowSelected:hover .rowActions,
+.rowSelected:focus-within .rowActions {
+  visibility: visible;
+}
+
+.rowAction {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.rowAction:hover,
+.rowAction:focus-visible {
+  opacity: 1;
+  background-color: var(--code-bg);
+}
+
+.row .rowAction:hover {
+  color: var(--selection);
+}
+
+.row .rowDelete:hover {
+  color: var(--delete);
+}
+
+.rowSelected .rowAction:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.itemName {
+  font-size: 16px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.itemDetail {
+  font-size: 14px;
+  opacity: 0.8;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.itemError {
+  color: var(--error-highlight);
+}
+
+.rowSelected .itemError {
+  color: white;
+}
+
+.add {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1px dashed var(--selection);
+  border-radius: 8px;
+  background: none;
+  color: var(--selection);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.add:hover {
+  background-color: var(--code-bg);
+}
+
+.empty {
+  font-style: italic;
+  color: var(--fg-muted);
+}
+
+/* Selected combo */
+.detail {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.detailHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.keysHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.instructions {
+  color: var(--fg-muted);
+  font-size: 16px;
+}
+
+.legendPicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-muted);
+  font-size: 15px;
+}
+
+.legendPicker select {
+  padding: 4px 8px;
+  border: 1px solid var(--minimap-key);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--input-fg);
+  font: inherit;
+}
+
+/* Key picker */
+.keyboardStage {
+  display: flex;
+  justify-content: center;
+  padding: 12px 8px 20px;
+  border: 1px solid var(--minimap-key);
+  border-radius: 8px;
+  background-color: var(--bg);
+}
+
+.keyboard {
+  position: relative;
+}
+
+.comboKey,
+.comboKeySelected {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-color: var(--key-bg);
+  color: var(--key-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.comboKey:hover {
+  border-color: var(--selection);
+}
+
+.comboKeySelected {
+  background-color: var(--selection);
+  border-color: var(--fg);
+  color: white;
+}
+
+.keyIndex {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.keyLegend {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+/* Options */
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px 24px;
+  margin-top: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.required {
+  margin-left: 6px;
+  color: var(--error-highlight);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: normal;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.bindingButton {
+  padding: 8px 12px;
+  border: 1px solid var(--minimap-key);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--input-fg);
+  font: inherit;
+  font-size: 17px;
+}
+
+.field input:focus,
+.bindingButton:focus-visible {
+  outline: none;
+  border-color: var(--selection);
+}
+
+.nameInput {
+  min-width: 280px;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+.bindingButton {
+  text-align: left;
+  cursor: pointer;
+}
+
+.bindingButton:hover {
+  border-color: var(--selection);
+}
+
+.checkboxField {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  align-self: center;
+}
+
+.checkboxField input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+}
+
+.checkboxField > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--fg-muted);
+}
+
+.layersField {
+  grid-column: 1 / -1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip,
+.chipSelected {
+  padding: 6px 14px;
+  border: 1px solid var(--minimap-key);
+  border-radius: 18px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--selection);
+}
+
+.chipSelected {
+  background-color: var(--selection);
+  border-color: var(--selection);
+  color: white;
+}
+
+.problems {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.problems li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.error {
+  color: var(--error-highlight);
+}
+
+.warning {
+  color: #c98a1b;
+}
+
+.unresolved code {
+  display: block;
+  margin: 8px 0 16px;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    flex-direction: column;
+    padding: 12px 16px 96px;
+  }
+  .sidebar {
+    flex: none;
+    width: 100%;
+  }
+  .detail {
+    width: 100%;
+  }
+  .nameInput {
+    min-width: 0;
+  }
+}

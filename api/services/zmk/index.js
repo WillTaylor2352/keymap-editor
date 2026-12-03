@@ -8,7 +8,7 @@ const {
   loadKeycodes,
   loadLayout,
   loadKeymap,
-  exportKeymap
+  saveKeymap
 } = require('./local-source')
 
 module.exports = {
@@ -18,5 +18,5 @@ module.exports = {
   loadKeycodes,
   loadLayout,
   loadKeymap,
-  exportKeymap
+  saveKeymap
 }

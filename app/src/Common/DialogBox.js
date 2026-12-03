@@ -1,10 +1,11 @@
 const styles = {
   dialog: {
-    backgroundColor: 'white',
+    backgroundColor: 'var(--dialog-bg)',
+    color: 'var(--fg)',
     padding: '20px 40px',
     margin: '40px',
     maxWidth: '500px',
-    boxShadow: '0px 10px 25px rgba(0, 0, 0, 0.4)',
+    boxShadow: '0px 10px 25px var(--shadow)',
   },
   button: {
     display: 'block',

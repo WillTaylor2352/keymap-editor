@@ -2,201 +2,484 @@
   {
     "code": "&bl",
     "name": "Backlight",
-    "includes": ["#include <dt-bindings/zmk/backlight.h>"],
-    "params": ["command"],
-    "commands": [{
-      "code": "BL_ON",
-      "description": "Turn on backlight"
-    }, {
-      "code": "BL_OFF",
-      "description": "Turn off backlight"
-    }, {
-      "code": "BL_TOG",
-      "description": "Toggle backlight on and off"
-    }, {
-      "code": "BL_INC",
-      "description": "Increase brightness"
-    }, {
-      "code": "BL_DEC",
-      "description": "Decrease brightness"
-    }, {
-      "code": "BL_CYCLE",
-      "description": "Cycle brightness"
-    }, {
-      "code": "BL_SET",
-      "description": "Set a specific brightness",
-      "additionalParams": [{
-        "name": "brightness",
-        "type": "integer",
-        "enum": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-      }]
-    }]
+    "description": "Backlight control",
+    "includes": [
+      "#include <dt-bindings/zmk/backlight.h>"
+    ],
+    "params": [
+      "command"
+    ],
+    "commands": [
+      {
+        "code": "BL_ON",
+        "description": "Turn on backlight"
+      },
+      {
+        "code": "BL_OFF",
+        "description": "Turn off backlight"
+      },
+      {
+        "code": "BL_TOG",
+        "description": "Toggle backlight on and off"
+      },
+      {
+        "code": "BL_INC",
+        "description": "Increase brightness"
+      },
+      {
+        "code": "BL_DEC",
+        "description": "Decrease brightness"
+      },
+      {
+        "code": "BL_CYCLE",
+        "description": "Cycle brightness"
+      },
+      {
+        "code": "BL_SET",
+        "description": "Set a specific brightness",
+        "additionalParams": [
+          {
+            "name": "Brightness",
+            "type": "integer",
+            "enum": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "&bootloader",
+    "name": "Bootloader",
+    "description": "Reset into the bootloader (affects the half it is on)",
+    "params": []
   },
   {
     "code": "&bt",
     "name": "Bluetooth",
-    "params": ["command"],
-    "includes": ["#include <dt-bindings/zmk/bt.h>"],
-    "commands": [{
-      "code": "BT_CLR",
-      "description": "Clear bond information between the keyboard and host for the selected profile."
-    }, {
-      "code": "BT_NXT",
-      "description": "Switch to the next profile, cycling through to the first one when the end is reached."
-    }, {
-      "code": "BT_PRV",
-      "description": "Switch to the previous profile, cycling through to the last one when the beginning is reached."
-    }, {
-      "code": "BT_SEL",
-      "description": "Select the 0-indexed profile by number. Please note: this definition must include a number as an argument in the keymap to work correctly. eg. BT_SEL 0",
-      "additionalParams": [{
-        "name": "index",
-        "type": "integer",
-        "enum": [0, 1, 2, 3, 4]
-      }]
-    }]
+    "description": "Bluetooth profile and connection commands",
+    "includes": [
+      "#include <dt-bindings/zmk/bt.h>"
+    ],
+    "params": [
+      "command"
+    ],
+    "commands": [
+      {
+        "code": "BT_CLR",
+        "description": "Clear bond for the selected profile"
+      },
+      {
+        "code": "BT_CLR_ALL",
+        "description": "Clear bonds for all profiles"
+      },
+      {
+        "code": "BT_NXT",
+        "description": "Next profile (wraps around)"
+      },
+      {
+        "code": "BT_PRV",
+        "description": "Previous profile (wraps around)"
+      },
+      {
+        "code": "BT_SEL",
+        "description": "Select a profile by 0-based index",
+        "additionalParams": [
+          {
+            "name": "Profile",
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "code": "BT_DISC",
+        "description": "Disconnect an inactive, connected profile by 0-based index",
+        "additionalParams": [
+          {
+            "name": "Profile",
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "code": "&caps_word",
     "name": "Caps Word",
+    "description": "Capitalize letters until a non-word key is pressed",
+    "params": []
+  },
+  {
+    "code": "&ext_power",
+    "name": "External Power",
+    "description": "External power (VCC) control",
+    "includes": [
+      "#include <dt-bindings/zmk/ext_power.h>"
+    ],
+    "params": [
+      "command"
+    ],
+    "commands": [
+      {
+        "code": "EP_ON",
+        "description": "Enable external power"
+      },
+      {
+        "code": "EP_OFF",
+        "description": "Disable external power"
+      },
+      {
+        "code": "EP_TOG",
+        "description": "Toggle external power"
+      }
+    ]
+  },
+  {
+    "code": "&gresc",
+    "name": "Grave Escape",
+    "description": "Escape, or grave (`) when Shift or GUI is held",
+    "params": []
+  },
+  {
+    "code": "&key_repeat",
+    "name": "Key Repeat",
+    "description": "Send the last keycode again",
     "params": []
   },
   {
     "code": "&kp",
     "name": "Key Press",
-    "params": ["code"],
-    "includes": ["#include <dt-bindings/zmk/keys.h>"]
+    "description": "Key press/release behavior",
+    "includes": [
+      "#include <dt-bindings/zmk/keys.h>"
+    ],
+    "params": [
+      "code"
+    ]
   },
   {
-    "code": "&key_repeat",
-    "name": "Key Repeat",
-    "params": []
+    "code": "&kt",
+    "name": "Key Toggle",
+    "description": "Press on first tap, release on the next",
+    "params": [
+      "code"
+    ]
   },
   {
     "code": "&lt",
-    "name": "Layer Tap",
-    "params": ["layer", "code"]
+    "name": "Layer/Tap",
+    "description": "Layer while held, key when tapped",
+    "params": [
+      "layer",
+      "code"
+    ]
+  },
+  {
+    "code": "&mkp",
+    "name": "Mouse Button Press",
+    "description": "Mouse button press/release",
+    "includes": [
+      "#include <dt-bindings/zmk/pointing.h>"
+    ],
+    "params": [
+      "command"
+    ],
+    "commands": [
+      {
+        "code": "LCLK",
+        "description": "Left click (MB1)"
+      },
+      {
+        "code": "RCLK",
+        "description": "Right click (MB2)"
+      },
+      {
+        "code": "MCLK",
+        "description": "Middle click (MB3)"
+      },
+      {
+        "code": "MB1",
+        "description": "Mouse button 1 (left)"
+      },
+      {
+        "code": "MB2",
+        "description": "Mouse button 2 (right)"
+      },
+      {
+        "code": "MB3",
+        "description": "Mouse button 3 (middle)"
+      },
+      {
+        "code": "MB4",
+        "description": "Mouse button 4 (back)"
+      },
+      {
+        "code": "MB5",
+        "description": "Mouse button 5 (forward)"
+      }
+    ]
+  },
+  {
+    "code": "&mmv",
+    "name": "Mouse Move",
+    "description": "Move the pointer",
+    "includes": [
+      "#include <dt-bindings/zmk/pointing.h>"
+    ],
+    "params": [
+      "command"
+    ],
+    "commands": [
+      {
+        "code": "MOVE_UP",
+        "description": "Move pointer up"
+      },
+      {
+        "code": "MOVE_DOWN",
+        "description": "Move pointer down"
+      },
+      {
+        "code": "MOVE_LEFT",
+        "description": "Move pointer left"
+      },
+      {
+        "code": "MOVE_RIGHT",
+        "description": "Move pointer right"
+      }
+    ]
   },
   {
     "code": "&mo",
     "name": "Momentary Layer",
-    "params": ["layer"]
+    "description": "Layer active while held",
+    "params": [
+      "layer"
+    ]
+  },
+  {
+    "code": "&msc",
+    "name": "Mouse Scroll",
+    "description": "Scroll the mouse wheel",
+    "includes": [
+      "#include <dt-bindings/zmk/pointing.h>"
+    ],
+    "params": [
+      "command"
+    ],
+    "commands": [
+      {
+        "code": "SCRL_UP",
+        "description": "Scroll up"
+      },
+      {
+        "code": "SCRL_DOWN",
+        "description": "Scroll down"
+      },
+      {
+        "code": "SCRL_LEFT",
+        "description": "Scroll left"
+      },
+      {
+        "code": "SCRL_RIGHT",
+        "description": "Scroll right"
+      }
+    ]
   },
   {
     "code": "&mt",
-    "name": "Mod Tap",
-    "params": ["mod", "code"]
-  },
-  {
-    "code": "&out",
-    "name": "Output selection",
-    "params": ["command"],
-    "includes": ["#include <dt-bindings/zmk/outputs.h>"],
-    "commands": [{
-      "code": "OUT_BLE",
-      "description": "Prefer sending to USB"
-    }, {
-      "code": "OUT_USB",
-      "description": "Prefer sending to the current bluetooth profile"
-    }, {
-      "code": "OUT_TOG",
-      "description": "Toggle between USB and BLE"
-    }]
-  },
-  {
-    "code": "&sk",
-    "name": "Sticky Key",
-    "params": ["code"]
-  },
-  {
-    "code": "&sl",
-    "name": "Sticky Layer",
-    "params": ["layer"]
-  },
-  {
-    "code": "&to",
-    "name": "To Layer",
-    "params": ["layer"]
-  },
-  {
-    "code": "&tog",
-    "name": "Toggle Layer",
-    "params": ["layer"]
-  },
-  {
-    "code": "&reset",
-    "name": "Reset",
-    "params": []
-  },
-  {
-    "code": "&bootloader",
-    "name": "Bootloader",
-    "params": []
-  },
-  {
-    "code": "&rgb_ug",
-    "name": "RGB underglow control",
-    "params": ["command"],
-    "includes": ["#include <dt-bindings/zmk/rgb.h>"],
-    "commands": [{
-      "code": "RGB_TOG",
-      "description": "Toggles the RGB feature on and off"
-    }, {
-      "code": "RGB_HUI",
-      "description": "Increases the hue of the RGB feature"
-    }, {
-      "code": "RGB_HUD",
-      "description": "Decreases the hue of the RGB feature"
-    }, {
-      "code": "RGB_SAI",
-      "description": "Increases the saturation of the RGB feature"
-    }, {
-      "code": "RGB_SAD",
-      "description": "Decreases the saturation of the RGB feature"
-    }, {
-      "code": "RGB_BRI",
-      "description": "Increases the brightness of the RGB feature"
-    }, {
-      "code": "RGB_BRD",
-      "description": "Decreases the brightness of the RGB feature"
-    }, {
-      "code": "RGB_SPI",
-      "description": "Increases the speed of the RGB feature effect's animation"
-    }, {
-      "code": "RGB_SPD",
-      "description": "Decreases the speed of the RGB feature effect's animation"
-    }, {
-      "code": "RGB_EFF",
-      "description": "Cycles the RGB feature's effect forwards"
-    }, {
-      "code": "RGB_EFR",
-      "description": "Cycles the RGB feature's effect reverse"
-    }]
-  },
-  {
-    "code": "&ext_power",
-    "name": "External power management",
-    "params": ["command"],
-    "includes": ["#include <dt-bindings/zmk/ext_power.h>"],
-    "commands": [{
-      "code": "EP_ON",
-      "description": "Enable the external power"
-    }, {
-      "code": "EP_OFF",
-      "description": "Disable the external power"
-    }, {
-      "code": "EP_TOG",
-      "description": "Toggle the external power"
-    }]
-  },
-  {
-    "code": "&trans",
-    "name": "Transparent",
-    "params": []
+    "name": "Mod/Tap",
+    "description": "Modifier while held, key when tapped",
+    "params": [
+      "mod",
+      "code"
+    ]
   },
   {
     "code": "&none",
     "name": "None",
+    "description": "Do nothing, and do not pass the press to lower layers",
+    "params": []
+  },
+  {
+    "code": "&out",
+    "name": "Output Selection",
+    "description": "Choose USB or Bluetooth output",
+    "includes": [
+      "#include <dt-bindings/zmk/outputs.h>"
+    ],
+    "params": [
+      "command"
+    ],
+    "commands": [
+      {
+        "code": "OUT_USB",
+        "description": "Prefer USB output"
+      },
+      {
+        "code": "OUT_BLE",
+        "description": "Prefer Bluetooth output (current profile)"
+      },
+      {
+        "code": "OUT_TOG",
+        "description": "Toggle between USB and Bluetooth"
+      },
+      {
+        "code": "OUT_NONE",
+        "description": "Send nothing"
+      }
+    ]
+  },
+  {
+    "code": "&rgb_ug",
+    "name": "RGB Underglow",
+    "description": "RGB underglow control",
+    "includes": [
+      "#include <dt-bindings/zmk/rgb.h>"
+    ],
+    "params": [
+      "command"
+    ],
+    "commands": [
+      {
+        "code": "RGB_ON",
+        "description": "Turn underglow on"
+      },
+      {
+        "code": "RGB_OFF",
+        "description": "Turn underglow off"
+      },
+      {
+        "code": "RGB_TOG",
+        "description": "Toggle underglow"
+      },
+      {
+        "code": "RGB_HUI",
+        "description": "Hue up"
+      },
+      {
+        "code": "RGB_HUD",
+        "description": "Hue down"
+      },
+      {
+        "code": "RGB_SAI",
+        "description": "Saturation up"
+      },
+      {
+        "code": "RGB_SAD",
+        "description": "Saturation down"
+      },
+      {
+        "code": "RGB_BRI",
+        "description": "Brightness up"
+      },
+      {
+        "code": "RGB_BRD",
+        "description": "Brightness down"
+      },
+      {
+        "code": "RGB_SPI",
+        "description": "Effect speed up"
+      },
+      {
+        "code": "RGB_SPD",
+        "description": "Effect speed down"
+      },
+      {
+        "code": "RGB_EFF",
+        "description": "Next effect"
+      },
+      {
+        "code": "RGB_EFR",
+        "description": "Previous effect"
+      }
+    ]
+  },
+  {
+    "code": "&sk",
+    "name": "Sticky Key",
+    "description": "Key stays held until the next key press",
+    "params": [
+      "code"
+    ]
+  },
+  {
+    "code": "&sl",
+    "name": "Sticky Layer",
+    "description": "Layer stays active until the next key press",
+    "params": [
+      "layer"
+    ]
+  },
+  {
+    "code": "&soft_off",
+    "name": "Soft Off",
+    "description": "Turn the keyboard off",
+    "params": []
+  },
+  {
+    "code": "&studio_unlock",
+    "name": "Studio Unlock",
+    "description": "Let ZMK Studio make changes until inactivity or disconnect",
+    "params": []
+  },
+  {
+    "code": "&sys_reset",
+    "name": "Reset",
+    "description": "Soft reset; re-runs the flashed firmware (affects the half it is on)",
+    "params": []
+  },
+  {
+    "code": "&to",
+    "name": "To Layer",
+    "description": "Enable a layer and disable all others except the default",
+    "params": [
+      "layer"
+    ]
+  },
+  {
+    "code": "&tog",
+    "name": "Toggle Layer",
+    "description": "Turn a layer on or off",
+    "params": [
+      "layer"
+    ]
+  },
+  {
+    "code": "&trans",
+    "name": "Transparent",
+    "description": "Pass the press through to the next active layer",
+    "params": []
+  },
+  {
+    "code": "&reset",
+    "name": "Reset (old name)",
+    "description": "Removed in Zephyr 3.2, use &sys_reset",
+    "deprecated": "Removed in Zephyr 3.2, use &sys_reset",
     "params": []
   }
 ]
